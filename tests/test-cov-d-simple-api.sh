@@ -39,6 +39,7 @@ set_credential() {
     gemini) export GEMINI_API_KEY=sk-test-0000 ;;
     kilo) export KILO_API_KEY=sk-test-0000 ;;
     together) export TOGETHER_API_KEY=sk-test-0000 ;;
+    melious) export MELIOUS_API_KEY=sk-test-0000 ;;
     cohere) export COHERE_API_KEY=sk-test-0000 ;;
     byteplus) export BYTEPLUS_API_KEY=sk-test-0000 ;;
     ai21) export AI21_API_KEY=sk-test-0000 ;;
@@ -51,25 +52,25 @@ run() { "$ROOT/providers/get-$1-usage"; }
 assert_provider() { jq -e --arg p "$1" '.[0].provider == $p and (.[0].usage.identity.providerID == $p or .[0].error != null)' >/dev/null; }
 
 # Missing credentials cover the local auth guard for credential-backed adapters.
-for provider in cloudflare deepseek fireworks replicate gemini kilo together cohere byteplus ai21 qwen mistral; do
+for provider in cloudflare deepseek fireworks replicate gemini kilo together melious cohere byteplus ai21 qwen mistral; do
   result="$(
     unset CLOUDFLARE_AI_TOKEN CLOUDFLARE_API_TOKEN DEEPSEEK_API_KEY FIREWORKS_API_KEY
     unset REPLICATE_API_TOKEN GEMINI_API_KEY GOOGLE_API_KEY GOOGLE_GENERATIVE_AI_API_KEY
-    unset KILO_API_KEY TOGETHER_API_KEY COHERE_API_KEY BYTEPLUS_API_KEY AI21_API_KEY
+    unset KILO_API_KEY TOGETHER_API_KEY MELIOUS_API_KEY AIOC_VAULT_MELIOUS COHERE_API_KEY BYTEPLUS_API_KEY AI21_API_KEY
     unset DASHSCOPE_API_KEY MISTRAL_API_KEY
     run "$provider"
   )"
   jq -e --arg p "$provider" '.[0].provider == $p and .[0].error.code == 2' <<<"$result" >/dev/null
 done
 
-for provider in cloudflare deepseek fireworks replicate gemini kilo together cohere byteplus ai21 qwen mistral ollama; do
+for provider in cloudflare deepseek fireworks replicate gemini kilo together melious cohere byteplus ai21 qwen mistral ollama; do
   set_credential "$provider"
   case "$provider" in
     cloudflare) export COV_BODY='{"success":true}' ;;
     deepseek) export COV_BODY='{"is_available":true,"balance_infos":[{"currency":"USD","total_balance":"12.5","granted_balance":"5","topped_up_balance":"7.5"}]}' ;;
     fireworks) export COV_BODY='{"quotas":[{"name":"/model/day","usage":25,"value":100,"maxValue":200}]}' ;;
     replicate) export COV_BODY='{"username":"test-user","github_url":"https://github.com/test-user"}' ;;
-    gemini|kilo|together|cohere|byteplus|ai21|qwen|mistral) export COV_BODY='{}' ;;
+    gemini|kilo|together|melious|cohere|byteplus|ai21|qwen|mistral) export COV_BODY='{}' ;;
     ollama) export COV_BODY='{"models":[{"name":"llama3:latest"}]}' ;;
   esac
   result="$(run "$provider")"
@@ -79,7 +80,7 @@ set_credential deepseek
 export COV_BODY='{"is_available":true,"balance_infos":[{"currency":"USD","total_balance":"12.5","granted_balance":"5","topped_up_balance":"7.5"}]}'
 jq -e '.[0].usage.primary.displayValue == "$12.50" and .[0].usage.secondary.displayValue == "$5.00" and .[0].usage.tertiary.displayValue == "$7.50" and .[0].credits.remaining == "$12.50"' <<<"$(run deepseek)" >/dev/null
 export COV_STATUS=401 COV_BODY='{"message":"denied"}'
-for provider in cloudflare deepseek fireworks replicate gemini kilo together cohere byteplus ai21 qwen mistral; do
+for provider in cloudflare deepseek fireworks replicate gemini kilo together melious cohere byteplus ai21 qwen mistral; do
   set_credential "$provider"
   result="$(run "$provider")"
   assert_provider "$provider" <<<"$result"

@@ -90,14 +90,15 @@ health="$(env -u XDG_DATA_HOME -u OPENROUTER_API_KEY -u DEEPSEEK_API_KEY \
   -u AIOC_VAULT_OPENROUTER -u AIOC_VAULT_ZAI -u AIOC_VAULT_GLM -u AIOC_VAULT_OPENCODE \
   PATH="$TMP/no-cli" HOME="$HOME" XDG_CONFIG_HOME="$XDG_CONFIG_HOME" \
   bash "$ROOT/providers/get-provider-health" \
-  9router,openrouter,deepseek,kimi-code,kimi,minimax,opencode,glm,zai,mistral,ollama,nvidia,neuralwatt,cline,cloudflare,vertexai,byteplus,qwen,together,groq,cohere,replicate,fireworks,xai,kilo,ai21,pi,hermes,cursor,perplexity)"
-jq -e 'length == 30 and all(.[0:29][]; .status == "missing")
-  and .[29].status == "info"
+  9router,openrouter,deepseek,kimi-code,kimi,minimax,opencode,glm,zai,mistral,ollama,nvidia,neuralwatt,cline,cloudflare,vertexai,byteplus,qwen,together,melious,groq,cohere,replicate,fireworks,xai,kilo,ai21,pi,hermes,cursor,perplexity)"
+jq -e 'length == 31 and all(.[0:30][]; .status == "missing")
+  and .[30].status == "info"
   and .[0].detail == "9Router usage database"
   and .[6].detail == "OpenCode local database, OPENCODE_API_KEY, or a keyring entry"
   and .[14].detail == "Cloudflare API token"
-  and .[28].detail == "Cursor IDE session or cursor-agent auth.json"
-  and .[29].detail == "No public read-only quota API"' <<<"$health" >/dev/null \
+  and .[19].detail == "MELIOUS_API_KEY or a keyring entry"
+  and .[29].detail == "Cursor IDE session or cursor-agent auth.json"
+  and .[30].detail == "No public read-only quota API"' <<<"$health" >/dev/null \
   || { echo "unexpected provider-health matrix: $health" >&2; exit 1; }
 
 # Validate profile-directory errors, the IDE database prerequisite, and the

@@ -348,6 +348,7 @@ PluginSettings {
         { id:"ollama-cloud", name:"Ollama Cloud", icon:"cloud_queue", mode:"telemetry", requirement:"API key", envVar:"OLLAMA_API_KEY", note:"Official balance API: included monthly credits (or legacy session and weekly limits) and purchased credits" },
         { id:"ollama", name:"Ollama", icon:"dns", mode:"telemetry", requirement:"local Ollama server", envVar:"OLLAMA_HOST", note:"Official local tags and running-model APIs" },
         { id:"together", name:"Together AI", icon:"join_inner", mode:"telemetry", requirement:"API key", envVar:"TOGETHER_API_KEY", note:"Read-only API-key validation; usage and billing remain in the console" },
+        { id:"melious", name:"Melious AI", icon:"change_history", mode:"telemetry", requirement:"API key", envVar:"MELIOUS_API_KEY", note:"Read-only API-key validation; energy, credits, and billing remain in the console" },
         { id:"groq", name:"Groq", icon:"fast_forward", mode:"telemetry", requirement:"API key", envVar:"GROQ_API_KEY", note:"API-key check; set GROQ_QUOTA_MODEL to read requests/day and tokens/minute from one 1-token request every 30 minutes" },
         { id:"cohere", name:"Cohere", icon:"waves", mode:"telemetry", requirement:"API key", envVar:"COHERE_API_KEY", note:"Official models API authentication check" },
         { id:"replicate", name:"Replicate", icon:"content_copy", mode:"telemetry", requirement:"API token", envVar:"REPLICATE_API_TOKEN", note:"Official account API authentication check" },

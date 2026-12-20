@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Providers
+- New **Melious AI** card (`melious`) for [Melious](https://melious.ai), the European inference platform. Melious does not expose a public read-only balance/credits API, so the card performs read-only API-key validation against the OpenAI-compatible models endpoint and links to the account console for energy, credits, and billing. Configure with `MELIOUS_API_KEY` or the `AIOC_VAULT_MELIOUS` keyring entry.
+
 ## 2.10.0 - 2026-12-14
 
 ### Providers

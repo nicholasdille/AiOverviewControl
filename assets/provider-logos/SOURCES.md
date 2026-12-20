@@ -28,4 +28,6 @@ All marks are stored locally so the plugin never depends on a network request at
 - Ori: `ori.svg` reuses `openrouter.svg` unchanged. Ori is OpenRouter's coding agent CLI and has no mark of its own: its page ([openrouter.ai/ori](https://openrouter.ai/ori)) uses the OpenRouter glyph as favicon and in its social image.
 - Grok Bot: monochrome silhouette (`fill="currentColor"`, `fill-rule="evenodd"`) traced from the Grok Bot desktop app's pebble-face mark (`bot-pebble-face_2x.png`) on a `24×24` viewBox so runtime theme tinting renders cleanly at both bar (`14px`) and dashboard (`26px`) sizes.
 
+- Melious AI: the official favicon mark from [`cdn.melious.ai/favicon/favicon.svg`](https://cdn.melious.ai/favicon/favicon.svg) served by [melious.ai](https://melious.ai). Normalized to a flat silhouette: the nested SVG wrappers, clip path, background rect and dark/light media-query styles were dropped and the path gets a single `#000` fill, since the plugin re-tints the silhouette to the theme; the path geometry is unchanged. The source URL is live and unversioned, so re-fetch it and review upstream changes before applying the same normalization.
+
 The included license files cover the MIT-licensed Lobe Icons and 9Router assets. Product names and logos remain trademarks of their respective owners.

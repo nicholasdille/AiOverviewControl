@@ -183,7 +183,7 @@ PluginComponent {
     // Hosted model providers first; the trailing group collects local and
     // non-provider tooling (self-hosted inference, gateways/routers, agent
     // harness analytics) so the picker keeps them visually separated.
-    readonly property var availableProviderOptions: ["codex", "claude", "copilot", "antigravity", "gemini", "openrouter", "deepseek", "kimi", "kimi-code", "mistral", "glm", "zai", "minimax", "commandcode", "qwen", "qwencloud", "nvidia", "neuralwatt", "anthropic", "openai", "vercel", "cloudflare", "vertexai", "byteplus", "together", "groq", "cohere", "replicate", "fireworks", "ai21", "xai", "kilo", "perplexity", "cursor", "cline", "opencode", "opencode-console", "kiro", "warp", "amp", "ollama", "ollama-cloud", "9router", "pi", "omp", "t3code", "goose", "droid", "herdr", "ori", "hermes"].concat(Object.keys(claudeProfiles)).concat(Object.keys(antigravityAccounts))
+    readonly property var availableProviderOptions: ["codex", "claude", "copilot", "antigravity", "gemini", "openrouter", "deepseek", "kimi", "kimi-code", "mistral", "glm", "zai", "minimax", "commandcode", "qwen", "qwencloud", "nvidia", "neuralwatt", "anthropic", "openai", "vercel", "cloudflare", "vertexai", "byteplus", "together", "melious", "groq", "cohere", "replicate", "fireworks", "ai21", "xai", "kilo", "perplexity", "cursor", "cline", "opencode", "opencode-console", "kiro", "warp", "amp", "ollama", "ollama-cloud", "9router", "pi", "omp", "t3code", "goose", "droid", "herdr", "ori", "hermes"].concat(Object.keys(claudeProfiles)).concat(Object.keys(antigravityAccounts))
 
     readonly property var selectedProviders: {
         const parts = providerSelection.split(",");
@@ -685,6 +685,7 @@ PluginComponent {
             modelark: "BytePlus Ark",
             ollama: "Ollama",
             together: "Together AI",
+            melious: "Melious AI",
             groq: "Groq",
             cohere: "Cohere",
             replicate: "Replicate",
@@ -1209,6 +1210,8 @@ PluginComponent {
         if (providerId === "byteplus" || providerId === "ark" || providerId === "modelark")
             return Theme.secondary;
         if (providerId === "together")
+            return Theme.primary;
+        if (providerId === "melious")
             return Theme.primary;
         if (providerId === "groq")
             return Theme.success;
@@ -1863,6 +1866,7 @@ PluginComponent {
             ark: "https://console.volcengine.com",
             modelark: "https://console.volcengine.com",
             together: "https://api.together.ai/settings/billing",
+            melious: "https://melious.ai/account",
             groq: "https://console.groq.com/dashboard/usage",
             cohere: "https://dashboard.cohere.com/billing",
             replicate: "https://replicate.com/account/billing",

@@ -180,6 +180,8 @@ source "$SCRIPT_DIR/native/vertexai.bash"
 source "$SCRIPT_DIR/native/byteplus.bash"
 # shellcheck source=providers/native/together.bash
 source "$SCRIPT_DIR/native/together.bash"
+# shellcheck source=providers/native/melious.bash
+source "$SCRIPT_DIR/native/melious.bash"
 # shellcheck source=providers/native/groq.bash
 source "$SCRIPT_DIR/native/groq.bash"
 # shellcheck source=providers/native/cohere.bash
@@ -1424,6 +1426,9 @@ fetch_provider() {
       ;;
     together)
       fetch_together_native
+      ;;
+    melious)
+      fetch_melious_native
       ;;
     groq)
       fetch_groq_native

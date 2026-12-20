@@ -309,6 +309,7 @@ status_for() {
     byteplus|ark|modelark) has_any_env BYTEPLUS_API_KEY ARK_API_KEY || { status="missing"; detail="BYTEPLUS_API_KEY or ARK_API_KEY"; } ;;
     qwen|dashscope|alibaba) has_any_env DASHSCOPE_API_KEY QWEN_API_KEY || { status="missing"; detail="DASHSCOPE_API_KEY or QWEN_API_KEY"; } ;;
     together) has_any_env TOGETHER_API_KEY || { status="missing"; detail="TOGETHER_API_KEY"; } ;;
+    melious) has_any_env MELIOUS_API_KEY || has_vault melious || { status="missing"; detail="MELIOUS_API_KEY or a keyring entry"; } ;;
     groq) has_any_env GROQ_API_KEY || { status="missing"; detail="GROQ_API_KEY"; } ;;
     cohere) has_any_env COHERE_API_KEY || { status="missing"; detail="COHERE_API_KEY"; } ;;
     replicate) has_any_env REPLICATE_API_TOKEN || { status="missing"; detail="REPLICATE_API_TOKEN"; } ;;

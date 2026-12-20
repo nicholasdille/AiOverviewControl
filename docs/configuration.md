@@ -275,6 +275,7 @@ The settings health check describes whether the plugin can run an adapter in the
 | Qwen | `DASHSCOPE_API_KEY` or `QWEN_API_KEY`; optional `DASHSCOPE_WORKSPACE_ID` |
 | QwenCloud | No env var: sign in with the QwenCloud CLI (`npm i -g @qwencloud/qwencloud-cli`, then `qwencloud auth login`) |
 | Together | `TOGETHER_API_KEY` |
+| Melious AI | `MELIOUS_API_KEY`, or `AIOC_VAULT_MELIOUS` for a keyring entry |
 | Groq | `GROQ_API_KEY`; optional `GROQ_QUOTA_MODEL` turns on the rate-limit probe (one 1-token completion to that model per `GROQ_QUOTA_TTL` seconds, default `1800`) |
 | Cohere | `COHERE_API_KEY` |
 | Replicate | `REPLICATE_API_TOKEN` |
